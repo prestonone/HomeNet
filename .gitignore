@@ -1,0 +1,21 @@
+# Dependencies — recreated with npm install
+node_modules/
+
+# Database — contains real user data
+database/portal.db
+
+# Environment secrets — never share these
+.env
+
+# Mac system files — useless to everyone else
+.DS_Store
+.DS_Store?
+._*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes
+database/*.db-shm
+database/*.db-wal
