@@ -1,176 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Dashboard — HomeNet</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <div class="bg-grid"></div>
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-
-    <div class="page">
-      <header class="page-header">
-        <div class="logo-wrap">
-          <div class="logo-icon">📡</div>
-          <div>
-            <div class="logo-text">HomeNet</div>
-            <div class="logo-sub">Access Portal</div>
-          </div>
-        </div>
-        <div class="header-right">
-          <div class="user-badge">
-            <div class="user-avatar-sm" id="userInitial">?</div>
-            <span id="headerUsername">Loading...</span>
-          </div>
-          <button class="btn-secondary danger" id="logoutBtn">Sign out</button>
-        </div>
-      </header>
-
-      <!-- Welcome banner -->
-      <div class="welcome">
-        <div>
-          <h1>Hey, <span id="welcomeName">there</span> 👋</h1>
-          <p style="color:var(--muted);font-size:14px;margin-top:4px;">
-            You're connected to HomeNet. Enjoy your session.
-          </p>
-        </div>
-        <div class="online-badge">
-          <span class="dot dot-success"></span>
-          Connected
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-icon">📱</span>
-          <div class="stat-value" id="statDevices">—</div>
-          <div class="stat-label">Devices registered</div>
-        </div>
-        <div class="stat-card" style="animation-delay:0.05s">
-          <span class="stat-icon">🔒</span>
-          <div class="stat-value" id="statMax">—</div>
-          <div class="stat-label">Device limit</div>
-        </div>
-        <div class="stat-card" style="animation-delay:0.1s">
-          <span class="stat-icon">⏱</span>
-          <div class="stat-value" id="statLimit">—</div>
-          <div class="stat-label">Session limit</div>
-        </div>
-        <div class="stat-card" style="animation-delay:0.15s">
-          <span class="stat-icon">📅</span>
-          <div class="stat-value" id="statJoined">—</div>
-          <div class="stat-label">Member since</div>
-        </div>
-      </div>
-
-      <!-- Devices -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-title">📱 Your Devices</div>
-        </div>
-        <div class="row-list" id="deviceList">
-          <div class="skeleton" style="height:60px;border-radius:12px;"></div>
-          <div class="skeleton" style="height:60px;border-radius:12px;margin-top:10px;"></div>
-        </div>
-      </div>
-
-      <!-- Session info -->
-      <div class="section" style="animation-delay:0.25s">
-        <div class="section-header">
-          <div class="section-title">🕐 Session Info</div>
-        </div>
-        <div id="sessionInfo" style="color:var(--muted);font-size:14px;line-height:1.8;">
-          Loading...
-        </div>
-      </div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14142b">
+<title>You’re online</title>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/js/common.js" defer></script>
+<script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="/icons.svg#wifi"></use></svg><span data-net>HomeNet</span></div>
+    <div class="who">
+      <a id="admin-link" class="btn ghost small" href="/admin" hidden>Manage</a>
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <span id="who" class="sr"></span>
+      <button class="btn ghost small" id="signout">Sign out</button>
     </div>
-
-    <script>
-      async function loadData() {
-        try {
-          const res = await fetch("/api/me");
-          if (res.status === 401) return (window.location.href = "/login");
-          const { user, devices } = await res.json();
-
-          // Header
-          document.getElementById("headerUsername").textContent = user.username;
-          document.getElementById("userInitial").textContent = user.username[0].toUpperCase();
-          document.getElementById("welcomeName").textContent = user.username;
-
-          // Stats
-          document.getElementById("statDevices").textContent = devices.length;
-          document.getElementById("statMax").textContent = user.max_devices;
-          document.getElementById("statJoined").textContent = new Date(user.created_at)
-            .toLocaleDateString("en-US", { month: "short", year: "numeric" });
-
-          // Session limit stat
-          const limitMinutes = user.session_limit_minutes || 0;
-          document.getElementById("statLimit").textContent = limitMinutes === 0
-            ? "∞"
-            : limitMinutes >= 1440
-            ? Math.round(limitMinutes / 1440) + "d"
-            : limitMinutes >= 60
-            ? Math.round(limitMinutes / 60) + "h"
-            : limitMinutes + "m";
-
-          // Session info box
-          document.getElementById("sessionInfo").innerHTML = `
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-radius:10px;">
-                <span>Session limit</span>
-                <span style="color:var(--text);font-weight:500;">
-                  ${limitMinutes === 0 ? "Unlimited" : limitMinutes >= 60 ? Math.round(limitMinutes / 60) + " hours" : limitMinutes + " minutes"}
-                </span>
-              </div>
-              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-radius:10px;">
-                <span>Max devices</span>
-                <span style="color:var(--text);font-weight:500;">${user.max_devices}</span>
-              </div>
-              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-radius:10px;">
-                <span>Account created</span>
-                <span style="color:var(--text);font-weight:500;">${new Date(user.created_at).toLocaleDateString()}</span>
-              </div>
-            </div>
-          `;
-
-          // Devices list
-          const list = document.getElementById("deviceList");
-          if (!devices.length) {
-            list.innerHTML = `<div class="empty">No devices registered yet.</div>`;
-            return;
-          }
-
-          list.innerHTML = devices.map((d, i) => `
-            <div class="row-item">
-              <div class="row-left">
-                <div class="row-avatar" style="background:var(--surface);color:var(--muted);font-size:18px;">💻</div>
-                <div>
-                  <div class="row-name">${d.ip_address || "Unknown IP"}</div>
-                  <div class="row-meta">Last seen: ${new Date(d.last_seen).toLocaleString()}</div>
-                </div>
-              </div>
-              <span class="badge ${i === 0 ? "badge-active" : ""}">
-                ${i === 0 ? "Current device" : "Other device"}
-              </span>
-            </div>
-          `).join("");
-
-        } catch (err) {
-          console.error("Failed to load data:", err);
-        }
-      }
-
-      document.getElementById("logoutBtn").addEventListener("click", async () => {
-        await fetch("/api/logout", { method: "POST" });
-        window.location.href = "/login";
-      });
-
-      loadData();
-    </script>
-  </body>
+  </header>
+  <section class="hero" id="hero">
+    <div>
+      <div class="status"><span class="pulse"></span><span>Connected to <span data-net>HomeNet</span></span></div>
+      <h1>You're online.</h1>
+      <p id="hero-note">&nbsp;</p>
+    </div>
+    <div class="clock" id="clock" hidden>
+      <svg viewBox="0 0 148 148" aria-hidden="true"><circle class="track" cx="74" cy="74" r="66"/><circle class="val" id="ring" cx="74" cy="74" r="66" stroke-dasharray="414.69"/></svg>
+      <div><b id="left">&nbsp;</b><span>left</span></div>
+    </div>
+  </section>
+  <div class="columns">
+    <section class="panel">
+      <div class="panel-head"><h2>Your devices</h2><span class="pill" id="slots"></span></div>
+      <div class="meter" id="slot-meter" hidden style="margin:-4px 0 8px"><i id="slot-fill"></i></div>
+      <div class="rows" id="devices"><div class="skel"></div><div class="skel"></div></div>
+    </section>
+    <div class="stack">
+      <section class="panel"><h2 style="margin-bottom:8px">This session</h2><div id="facts"></div></section>
+      <section class="panel" id="password-panel" hidden>
+        <h2 style="margin-bottom:14px">Change password</h2>
+        <form id="password-form" style="display:grid;gap:12px">
+          <div class="field"><label for="pw-current">Current</label><input id="pw-current" class="in" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="pw-next">New</label><input id="pw-next" class="in" type="password" autocomplete="new-password" minlength="8" required></div>
+          <div><button class="btn ghost" type="submit">Update password</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
 </html>

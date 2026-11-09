@@ -1,153 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WiFi Access Portal — HomeNet</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <div class="bg-grid"></div>
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-    <div class="bg-orb bg-orb-3"></div>
-
-    <div class="page-narrow">
-      <div class="card" style="width:100%;max-width:420px;">
-        <div class="logo-wrap" style="margin-bottom:36px;">
-          <div class="logo-icon">📡</div>
-          <div>
-            <div class="logo-text">HomeNet</div>
-            <div class="logo-sub">Access Portal</div>
-          </div>
-        </div>
-
-        <h1>Welcome back</h1>
-        <p class="subtitle">Sign in to access the internet. Contact your admin if you need an account.</p>
-
-        <div class="alert alert-error" id="errorAlert">
-          <span>⚠</span>
-          <span id="errorMsg"></span>
-        </div>
-        <div class="alert alert-success" id="successAlert">
-          <span>✓</span>
-          <span id="successMsg"></span>
-        </div>
-
-        <form id="loginForm">
-          <div class="field">
-            <label for="username">Username</label>
-            <div class="input-wrap">
-              <span class="input-icon">👤</span>
-              <input id="username" type="text" placeholder="Enter your username" autocomplete="username" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="password">Password</label>
-            <div class="input-wrap">
-              <span class="input-icon">🔒</span>
-              <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
-              <button type="button" class="toggle-password" id="togglePassword">
-                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <button class="btn-primary" type="submit" id="loginBtn">Sign In</button>
-        </form>
-
-        <div class="card-footer">
-          <span style="display:flex;align-items:center;gap:6px;">
-            <span class="dot dot-success"></span>
-            <span style="font-size:12px;color:var(--muted);">Network online</span>
-          </span>
-          <a href="/admin" class="admin-link">Admin panel →</a>
-        </div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14142b">
+<title>Connect to Wi-Fi</title>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/js/common.js" defer></script>
+<script src="/js/login.js" defer></script>
+</head>
+<body>
+<div class="scene" id="scene" data-time="dusk" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMinYMax slice">
+<g class="stars"><circle cx="90" cy="80" r="1.4"/><circle cx="210" cy="190" r="1"/><circle cx="340" cy="60" r="1.6"/><circle cx="470" cy="150" r="1"/><circle cx="610" cy="70" r="1.2"/><circle cx="740" cy="210" r="1.5"/><circle cx="860" cy="90" r="1"/><circle cx="990" cy="170" r="1.3"/><circle cx="1120" cy="60" r="1.6"/><circle cx="1250" cy="190" r="1"/><circle cx="1370" cy="110" r="1.3"/><circle cx="150" cy="320" r="1"/><circle cx="560" cy="290" r="1.2"/><circle cx="1040" cy="330" r="1"/><circle cx="1320" cy="300" r="1.4"/><circle cx="40" cy="230" r="1.1"/></g>
+<g><circle class="ring" cx="270" cy="716" r="96"/><circle class="ring" cx="270" cy="716" r="170"/><circle class="ring" cx="270" cy="716" r="262"/><circle class="ring" cx="270" cy="716" r="372"/><circle class="ring" cx="270" cy="716" r="500"/><circle class="ring" cx="270" cy="716" r="646"/></g>
+<circle class="sun" cx="270" cy="716" r="44"/>
+<path class="hill-1" d="M0 742C150 690 300 694 470 730s330 44 520 2 310-46 450-10v178H0Z"/>
+<path class="hill-2" d="M0 800c190-52 330-30 500-4s300 20 480-14 310-24 460 2v116H0Z"/>
+<g><path class="hill-2" d="M196 772v-27l36-30 36 30v27Z"/><rect class="window" x="224" y="744" width="16" height="17" rx="2"/></g>
+<path class="hill-3" d="M0 852c200-36 360-24 560-6s400 14 880-22v76H0Z"/>
+</svg></div>
+<main class="arrival">
+  <section class="greeting">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="/icons.svg#wifi"></use></svg><span data-net>HomeNet</span></div>
+    <h1 id="hello">Hello there.</h1>
+    <p class="tag" id="tagline">Sign in to get online.</p>
+  </section>
+  <section class="card">
+    <div id="forms">
+      <div class="tabs" role="tablist" aria-label="How to connect">
+        <button role="tab" data-tab="account" aria-selected="true" aria-controls="account">Account</button>
+        <button role="tab" data-tab="pass" aria-selected="false" aria-controls="pass" tabindex="-1">Guest pass</button>
       </div>
+      <div id="notice" class="notice" role="alert"></div>
+      <form id="account">
+        <div class="field"><label for="username">Username</label><input id="username" class="in" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+        <div class="field"><label for="password">Password</label><div class="control"><input id="password" class="in" type="password" autocomplete="current-password" required><button type="button" class="peek" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#eye"></use></svg></button></div></div>
+        <button class="btn primary big" type="submit">Connect</button>
+      </form>
+      <form id="pass" hidden>
+        <div class="field"><label for="code">Your 8-character code</label><input id="code" class="in code" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" required></div>
+        <button class="btn primary big" type="submit">Connect</button>
+      </form>
+      <details class="terms" id="terms" hidden><summary>House rules</summary><div id="terms-text"></div></details>
     </div>
-
-    <script>
-      const form = document.getElementById("loginForm");
-      const btn = document.getElementById("loginBtn");
-      const errorAlert = document.getElementById("errorAlert");
-      const successAlert = document.getElementById("successAlert");
-      const errorMsg = document.getElementById("errorMsg");
-      const successMsg = document.getElementById("successMsg");
-      const params = new URLSearchParams(window.location.search);
-
-      function showError(msg) {
-        errorMsg.textContent = msg;
-        errorAlert.classList.add("show");
-        successAlert.classList.remove("show");
-      }
-
-      function showSuccess(msg) {
-        successMsg.textContent = msg;
-        successAlert.classList.add("show");
-        errorAlert.classList.remove("show");
-      }
-
-      if (params.get("next") === "admin") {
-        showError("Please log in with your admin account to continue.");
-      }
-      if (params.get("reason") === "expired") {
-        showError("Your session has expired. Please sign in again.");
-      }
-
-      document.getElementById("togglePassword").addEventListener("click", function () {
-        const input = document.getElementById("password");
-        const icon = document.getElementById("eyeIcon");
-        const isHidden = input.type === "password";
-        input.type = isHidden ? "text" : "password";
-        this.style.color = isHidden ? "var(--accent)" : "var(--muted)";
-        icon.innerHTML = isHidden
-          ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-             <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-             <line x1="1" y1="1" x2="23" y2="23"/>`
-          : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-             <circle cx="12" cy="12" r="3"/>`;
-      });
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        errorAlert.classList.remove("show");
-        successAlert.classList.remove("show");
-
-        const username = document.getElementById("username").value.trim();
-        const password = document.getElementById("password").value;
-
-        if (!username || !password) return showError("Please enter your username and password.");
-
-        btn.disabled = true;
-        btn.textContent = "Signing in...";
-        btn.classList.add("loading");
-
-        try {
-          const res = await fetch("/api/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, password }),
-          });
-          const data = await res.json();
-          if (!res.ok) return showError(data.error || "Login failed. Try again.");
-          showSuccess("Login successful! Redirecting...");
-          setTimeout(() => {
-            const next = params.get("next");
-            window.location.href = (next === "admin" && data.isAdmin) ? "/admin" : data.isAdmin ? "/admin" : "/dashboard";
-          }, 1000);
-        } catch (err) {
-          showError("Network error. Please try again.");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Sign In";
-          btn.classList.remove("loading");
-        }
-      });
-    </script>
-  </body>
+    <div class="done" id="done" hidden role="status">
+      <div class="tick"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg></div>
+      <h2>You're online.</h2>
+      <p class="lead">Welcome to <span data-net>HomeNet</span>.</p>
+    </div>
+  </section>
+</main>
+</body>
 </html>

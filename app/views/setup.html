@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14142b">
+<title>Set up your portal</title>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/js/common.js" defer></script>
+<script src="/js/setup.js" defer></script>
+</head>
+<body>
+<div class="scene" id="scene" data-time="dusk" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMinYMax slice">
+<g class="stars"><circle cx="90" cy="80" r="1.4"/><circle cx="210" cy="190" r="1"/><circle cx="340" cy="60" r="1.6"/><circle cx="470" cy="150" r="1"/><circle cx="610" cy="70" r="1.2"/><circle cx="740" cy="210" r="1.5"/><circle cx="860" cy="90" r="1"/><circle cx="990" cy="170" r="1.3"/><circle cx="1120" cy="60" r="1.6"/><circle cx="1250" cy="190" r="1"/><circle cx="1370" cy="110" r="1.3"/><circle cx="150" cy="320" r="1"/><circle cx="560" cy="290" r="1.2"/><circle cx="1040" cy="330" r="1"/><circle cx="1320" cy="300" r="1.4"/><circle cx="40" cy="230" r="1.1"/></g>
+<g><circle class="ring" cx="270" cy="716" r="96"/><circle class="ring" cx="270" cy="716" r="170"/><circle class="ring" cx="270" cy="716" r="262"/><circle class="ring" cx="270" cy="716" r="372"/><circle class="ring" cx="270" cy="716" r="500"/><circle class="ring" cx="270" cy="716" r="646"/></g>
+<circle class="sun" cx="270" cy="716" r="44"/>
+<path class="hill-1" d="M0 742C150 690 300 694 470 730s330 44 520 2 310-46 450-10v178H0Z"/>
+<path class="hill-2" d="M0 800c190-52 330-30 500-4s300 20 480-14 310-24 460 2v116H0Z"/>
+<g><path class="hill-2" d="M196 772v-27l36-30 36 30v27Z"/><rect class="window" x="224" y="744" width="16" height="17" rx="2"/></g>
+<path class="hill-3" d="M0 852c200-36 360-24 560-6s400 14 880-22v76H0Z"/>
+</svg></div>
+<main class="arrival">
+  <section class="greeting">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="/icons.svg#wifi"></use></svg><span data-net>HomeNet</span></div>
+    <h1>Welcome home.</h1>
+    <p class="tag">Your own front door for your Wi-Fi.</p>
+  </section>
+  <section class="card">
+    <h2 id="heading">Make it yours</h2>
+    <p class="lead" id="lead"></p>
+    <div id="notice" class="notice" role="alert"></div>
+    <form id="create" hidden>
+      <div class="field"><label for="new-user">Username</label><input id="new-user" class="in" autocomplete="username" autocapitalize="none" required></div>
+      <div class="field"><label for="new-pass">Password</label><div class="control"><input id="new-pass" class="in" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="peek" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#eye"></use></svg></button></div></div>
+      <button class="btn primary big" type="submit">Create owner account</button>
+    </form>
+    <form id="change" hidden>
+      <div class="field"><label for="current">Current password</label><input id="current" class="in" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="next">New password</label><div class="control"><input id="next" class="in" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="peek" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#eye"></use></svg></button></div><small>At least 8 characters.</small></div>
+      <button class="btn primary big" type="submit">Save and continue</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
